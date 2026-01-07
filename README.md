@@ -59,4 +59,4 @@ npm install
 npm start
 ```
 
-> The frontend proxies `/api` requests to `http://localhost:4001`.
+> The frontend and backend run on single server as per code
