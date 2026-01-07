@@ -9,18 +9,22 @@ import req from "request";
 export default defineConfig(({ mode }) => {
     setEnv(mode);
     return {
-        plugins: [
-            react(),
-            envPlugin(),
-            devServerPlugin(),
-            sourcemapPlugin(),
-            buildPathPlugin(),
-            basePlugin(),
-            importPrefixPlugin(),
-            htmlPlugin(mode),
-            initPlugin(),
-        ],
-    };
+    optimizeDeps: {
+        include: ["react-window"],
+    },
+    plugins: [
+        react(),
+        envPlugin(),
+        devServerPlugin(),
+        sourcemapPlugin(),
+        buildPathPlugin(),
+        basePlugin(),
+        importPrefixPlugin(),
+        htmlPlugin(mode),
+        initPlugin(),
+    ],
+};
+
 });
 function setEnv(mode) {
     Object.assign(process.env, loadEnv(mode, ".", ["REACT_APP_", "NODE_ENV", "PUBLIC_URL"]));

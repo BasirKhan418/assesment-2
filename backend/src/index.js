@@ -1,11 +1,12 @@
 const express = require('express');
 const morgan = require('morgan');
+const dotenv = require('dotenv');
+dotenv.config();
 const cors = require('cors');
 const killPort = require('kill-port');
 const path = require('path');
 const itemsRouter = require('./routes/items');
 const statsRouter = require('./routes/stats');
-
 const app = express();
 const PORT = parseInt(process.env.PORT, 10) || 4001;
 
